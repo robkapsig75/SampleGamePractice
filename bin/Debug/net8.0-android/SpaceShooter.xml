@@ -1,0 +1,173 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SpaceShooter</name>
+    </assembly>
+    <members>
+        <member name="P:SpaceShooter.Game.FloatingPosition.IsFixed">
+            <summary>
+            Not changes with Value
+            </summary>
+        </member>
+        <member name="P:SpaceShooter.Game.FloatingPosition.Stick">
+            <summary>
+            Moves along with Value, how much stick to the previous point
+            </summary>
+        </member>
+        <member name="P:SpaceShooter.Game.FloatingPosition.Base">
+            <summary>
+            0.0 - 1.0
+            </summary>
+        </member>
+        <member name="P:SpaceShooter.Game.FloatingPosition.Value">
+            <summary>
+            0.0 - 1.0
+            </summary>
+        </member>
+        <member name="T:SpaceShooter.Game.GameKey">
+            <summary>
+            Game-dependent action keys
+            </summary>
+        </member>
+        <member name="F:SpaceShooter.Game.GameState.Ready">
+            <summary>
+            Welcome screen presented
+            </summary>
+        </member>
+        <member name="F:SpaceShooter.Game.GameState.Playing">
+            <summary>
+            Game loop is running
+            </summary>
+        </member>
+        <member name="F:SpaceShooter.Game.GameState.Ended">
+            <summary>
+            Game ended
+            </summary>
+        </member>
+        <member name="T:SpaceShooter.Game.IReusableSprite">
+            <summary>
+            Resusable model, to avoid GC
+            </summary>
+        </member>
+        <member name="M:SpaceShooter.Game.IWithHitBox.UpdateState(System.Int64)">
+            <summary>
+            Calculate hitbox etc for the curent frame
+            </summary>
+            <param name="time"></param>
+        </member>
+        <member name="P:SpaceShooter.Game.IWithHitBox.HitBox">
+            <summary>
+            Precalculated
+            </summary>
+        </member>
+        <member name="T:SpaceShooter.Game.MauiGame">
+            <summary>
+            Base class for implementing a game. StartLoop, StopLoop, override GameLoop(..) etc.
+            </summary>
+        </member>
+        <member name="M:SpaceShooter.Game.MauiGame.GameLoop(System.Single)">
+            <summary>
+            Override this for your game. `deltaMs` is time elapsed between the previous frame and this one 
+            </summary>
+            <param name="deltaMs"></param>
+        </member>
+        <member name="M:SpaceShooter.Game.MauiGame.StopLoop">
+            <summary>
+            Stops game loop
+            </summary>
+        </member>
+        <member name="M:SpaceShooter.Game.MauiGame.StartLoop(System.Int32)">
+            <summary>
+            Starts game loop
+            </summary>
+            <param name="delayMs"></param>
+        </member>
+        <member name="M:SpaceShooter.Game.MauiGame.GameTick(System.Int64)">
+            <summary>
+            Internal, use override GameLoop for your game.
+            </summary>
+            <param name="frameTime"></param>
+        </member>
+        <member name="M:SpaceShooter.Game.MauiGame.OnKeyDown(DrawnUi.Maui.Draw.MauiKey)">
+            <summary>
+            Override this to process game keys
+            </summary>
+            <param name="key"></param>
+        </member>
+        <member name="M:SpaceShooter.Game.MauiGame.OnKeyUp(DrawnUi.Maui.Draw.MauiKey)">
+            <summary>
+            Override this to process game keys
+            </summary>
+            <param name="key"></param>
+        </member>
+        <member name="M:SpaceShooter.Game.MauiGame.OnKeyboardDownEvent(System.Object,DrawnUi.Maui.Draw.MauiKey)">
+            <summary>
+            Do not use directly. It's public to be able to send keys to game manually if needed.
+            </summary>
+            <param name="sender"></param>
+            <param name="key"></param>
+        </member>
+        <member name="M:SpaceShooter.Game.MauiGame.OnKeyboardUpEvent(System.Object,DrawnUi.Maui.Draw.MauiKey)">
+            <summary>
+            Do not use directly. It's public to be able to send keys to game manually if needed.
+            </summary>
+            <param name="sender"></param>
+            <param name="key"></param>
+        </member>
+        <member name="F:SpaceShooter.Game.SpaceShooter.PLAYER_SPEED">
+            <summary>
+            Player ship movement speed
+            </summary>
+        </member>
+        <member name="F:SpaceShooter.Game.SpaceShooter.STARS_SPEED">
+            <summary>
+            Stars parallax
+            </summary>
+        </member>
+        <member name="F:SpaceShooter.Game.SpaceShooter.DEFAULT_PAUSE_ENEMY_SPAWN">
+            <summary>
+            Base pause between enemy spawns
+            </summary>
+        </member>
+        <member name="F:SpaceShooter.Game.SpaceShooter.CHEAT_INVULNERABLE">
+            <summary>
+            For long running profiling
+            </summary>
+        </member>
+        <member name="F:SpaceShooter.Game.SpaceShooter.SpritesPath">
+            <summary>
+            Path to game sprites inside Resources/Raw
+            </summary>
+        </member>
+        <member name="P:SpaceShooter.Game.SpaceShooter.Instance">
+            <summary>
+            So it can get paused/resumed from anywhere in the app
+            </summary>
+        </member>
+        <member name="F:SpaceShooter.Game.SpaceShooter.ActionKeys">
+            <summary>
+            Mappings from platform-independent keys to game action keys.
+            Player could change these mappings if you implement this in settings.
+            </summary>
+        </member>
+        <member name="M:SpaceShooter.Game.SpaceShooter.MapToGame(DrawnUi.Maui.Draw.MauiKey)">
+            <summary>
+            Map platform-independent key to internally assigned game key. Player could change these mappings if you implement this in settings.
+            </summary>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SpaceShooter.Game.SpaceShooter.UpdateScore">
+            <summary>
+            Score can change several times per frame
+            so we dont want bindings to update the score toooften.
+            Instead we update the display manually once after the frame is finalized.
+            </summary>
+        </member>
+        <member name="F:SpaceShooter.Game.SpaceShooter._spritesToBeRemovedLater">
+            <summary>
+            This could be changed from loop and from individual sprite animatiion thread
+            </summary>
+        </member>
+    </members>
+</doc>
